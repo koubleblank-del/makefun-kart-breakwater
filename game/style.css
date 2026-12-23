@@ -1,0 +1,29 @@
+:root { color-scheme: dark; font-family: "Trebuchet MS", "Segoe UI", sans-serif; background: #07131d; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow: hidden; background: #07131d; }
+body { display: grid; place-items: center; }
+#cabinet { position: relative; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9; overflow: hidden; background: #0a2027; box-shadow: 0 0 80px #061019, 0 30px 100px #0009; }
+canvas { display: block; width: 100%; height: 100%; }
+.scanlines { pointer-events: none; position: absolute; inset: 0; opacity: .105; background: repeating-linear-gradient(0deg, transparent 0 3px, #d8f5df 4px); mix-blend-mode: soft-light; }
+.start-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4%; color: #f5f7e8; text-align: center; background: linear-gradient(180deg, #03131dbb, #06151dd9 61%, #05161bcc); transition: opacity .35s, visibility .35s; }
+.start-screen.hidden { opacity: 0; visibility: hidden; }
+.eyebrow { color: #9ef2d2; font-size: clamp(10px, 1vw, 14px); letter-spacing: .28em; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+.pulse-dot { width: 7px; height: 7px; background: #b5ff79; border-radius: 50%; box-shadow: 0 0 14px #b5ff79; }
+.eyebrow-line { display: inline-block; width: 38px; height: 1px; background: #9ef2d266; }
+.title { margin-top: 15px; font-size: clamp(54px, 9.4vw, 126px); line-height: .85; font-weight: 1000; letter-spacing: -.075em; font-style: italic; text-shadow: 0 7px 0 #061319, 0 12px 35px #000b; }
+.title span { color: #d0ff5b; }
+.title-sub { margin-top: 12px; color: #ff8c62; font-size: clamp(12px, 1.5vw, 20px); letter-spacing: .49em; font-weight: 900; }
+.intro { margin: 26px 0 20px; color: #c0d4cb; font-size: clamp(13px, 1.3vw, 17px); letter-spacing: .025em; }
+.start-button { border: 0; padding: 15px 24px 15px 28px; min-width: 220px; color: #102026; background: #d0ff5b; font: 900 15px inherit; font-size: 15px; font-weight: 1000; letter-spacing: .12em; cursor: pointer; clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); box-shadow: 0 0 24px #d0ff5b55; }
+.start-button b { float: right; font-size: 20px; line-height: 13px; }
+.start-button:hover { background: #efffaf; transform: translateY(-2px); }
+.start-hint { margin-top: 12px; color: #75928b; font-size: 9px; letter-spacing: .19em; }
+.start-foot { position: absolute; bottom: 22px; width: calc(100% - 56px); display: flex; justify-content: space-between; color: #8ba69a; font: 800 10px monospace; letter-spacing: .12em; }
+.toast { position: absolute; left: 50%; top: 18%; transform: translate(-50%, -8px); padding: 9px 15px; opacity: 0; background: #d0ff5b; color: #15252a; font: 900 12px monospace; letter-spacing: .12em; transition: .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.touch-controls { display: none; position: absolute; inset: auto 3% 3%; justify-content: space-between; align-items: end; pointer-events: none; }
+.touch-controls button { pointer-events: auto; border: 1px solid #dbf6c877; color: #e9f8db; background: #0b1e23b8; border-radius: 50%; width: 52px; height: 52px; font-weight: 900; }
+.touch-steer, .touch-go { display: flex; gap: 9px; align-items: center; }
+.touch-go button:last-child { background: #d0ff5b; color: #173027; width: 64px; height: 64px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (pointer: coarse) { .touch-controls { display: flex; } .scanlines { opacity: .06; } }

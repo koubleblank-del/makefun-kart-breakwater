@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07131d">
+  <title>Breakwater Circuit — Tideglass Grand Prix</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="cabinet" aria-label="Breakwater Circuit kart racer">
+    <canvas id="race" width="1280" height="720" aria-label="Top-down kart race"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <section class="start-screen" id="start-screen">
+      <div class="eyebrow"><span class="pulse-dot"></span> TIDEGLASS GRAND PRIX <span class="eyebrow-line"></span> HEAT 01</div>
+      <div class="title">BREAK<span>WATER</span></div>
+      <div class="title-sub">CIRCUIT / NIGHT RUN</div>
+      <p class="intro">Six karts. Three laps. One tiny island with no room to be polite.</p>
+      <button id="start-button" class="start-button">LIGHTS OUT <b>→</b></button>
+      <div class="start-hint">PRESS ENTER OR CLICK TO TAKE THE GRID</div>
+      <div class="start-foot"><span>01 — THE SALT LINE</span><span>BUILT FOR LATE BRAKERS</span></div>
+    </section>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-steer"><button data-control="left" aria-label="Steer left">◀</button><button data-control="right" aria-label="Steer right">▶</button></div>
+      <div class="touch-go"><button data-control="drift" aria-label="Drift">DRIFT</button><button data-control="item" aria-label="Use item">ITEM</button><button data-control="throttle" aria-label="Accelerate">GO</button></div>
+    </div>
+    <div class="sr-only" id="live-status" aria-live="polite"></div>
+  </main>
+  <script src="./src/track.js"></script>
+  <script src="./src/racers.js"></script>
+  <script src="./src/input.js"></script>
+  <script src="./src/sound.js"></script>
+  <script src="./src/render.js"></script>
+  <script src="./src/shots.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
